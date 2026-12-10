@@ -2517,8 +2517,14 @@ def is_version(row):
         and '/rs.' not in row['doi']) \
         and 'relation' in row and 'is-version-of' in row['relation']:
         return True
-    # Janelia DOIs ending in a v number (DataCite)
-    if re.search(r'/janelia.+\.v\d+$', row['doi']):
+    # figshare DOIs ending in a v number (DataCite). figshare gives each version of an
+    # item a DOI of its own (<item>.v1, <item>.v2) beside the item's DOI. Janelia's
+    # figshare has a prefix of its own (10.25378/janelia.<n>); an item put on
+    # figshare.com itself is under figshare's (10.6084/m9.figshare.<n>). Collections
+    # are numbered the same way (janelia.c.<n>, m9.figshare.c.<n>).
+    # This is told from the DOI alone: a record cannot say whether the item's own DOI
+    # is on file as well.
+    if re.search(r'/(?:janelia|m9\.figshare).+\.v\d+$', row['doi']):
         return True
     return False
 

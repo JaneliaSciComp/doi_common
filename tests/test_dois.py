@@ -173,6 +173,12 @@ def test_is_version():
     assert is_version(rec)
     rec = get_doi_record('10.7554/elife.98405', COLL_DOIS)
     assert not is_version(rec)
+    # A figshare item under figshare's own prefix, not Janelia's: the version and the
+    # item's DOI are both on file, and only the first is a version
+    rec = get_doi_record('10.6084/m9.figshare.34018455.v1', COLL_DOIS)
+    assert is_version(rec)
+    rec = get_doi_record('10.6084/m9.figshare.34018455', COLL_DOIS)
+    assert not is_version(rec)
 
 
 def test_get_abstract_needs_the_upper_case_doi_key():
